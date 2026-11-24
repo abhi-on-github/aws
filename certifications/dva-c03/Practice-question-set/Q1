@@ -1,0 +1,48 @@
+Question 1 of 20
+
+An ecommerce company deploys more than 20 services behind Amazon API Gateway. The interaction between services is complex. Each service can potentially call several others, making performance issues and errors difficult to identify. Some individual API calls have experienced slow response times. The development team needs to quickly identify the underlying causes of the slowdowns.
+
+Which approach would MOST quickly identify the underlying cause of performance issues?
+Answer option 1
+
+A. Use Amazon CloudWatch metrics to find the service invocations with slow response times. Configure and use AWS X-Ray to examine these services to discover their performance issues.
+Your answer
+Incorrect
+Why this is incorrect
+
+It is time consuming to examine and compare metric values of various services. The number of CPU or network calls a service makes indicates relative work load. The number of these CPU or network calls does not indicate poor performance. X-Ray is mainly used to study a service's interaction time with other services. It has limited utility to diagnose an individual service's performance. However, X-Ray is excellent at quickly finding poorly performing services within a web of interaction. CloudWatch metrics and logs can be used to study the targeted services.
+
+Learn more about AWS X-Ray 
+.
+Answer option 2
+
+B. Configure and use AWS X-Ray to find the service invocations with slow response times. Use Amazon CloudWatch metrics and logs to examine these services to discover their performance issues.
+Correct
+Why this is correct
+
+Unlike metrics or logs, X-Ray can help users quickly identify services by their relative response times. X-Ray can identify a poorly performing service from within a web of interacting services. Once identified, CloudWatch provides the context, including the logs and metrics necessary to study specific issues.
+
+Learn more about Using Amazon CloudWatch metrics 
+.
+
+Learn more about Amazon CloudWatch Logs 
+. 
+
+Learn more about AWS X-Ray 
+.
+Answer option 3
+
+C. Use AWS CloudWatch Logs to find the service invocations with slow response times. Use AWS CloudTrail to examine these services to discover their performance issues.
+Why this would be incorrect
+
+Not all services send logs to CloudWatch Logs. It is time consuming to examine a large numbers of different log files. Log output is application-specific and may not provide any insight into performance issues. CloudTrail records API calls, not application-level activity.
+
+Learn more about AWS CloudTrail 
+.
+Answer option 4
+
+D. Use AWS CloudTrail to find the service invocations with slow response times. Configure and use AWS X-Ray to examine these services to discover their performance issues.
+Why this would be incorrect
+
+CloudTrail records API calls. CloudTrail is not an application log aggregator, such as CloudWatch Logs. Any API calls that individual services make would be not be likely to affect application performance. Also, X-Ray is mainly used to study a service's interaction time with other services. It has limited utility to diagnose an individual service's performance.
+
